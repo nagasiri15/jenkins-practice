@@ -8,6 +8,7 @@ pipeline {
 
     environment {
         DOCKER_REPO = 'nagasiri06/simple-calculator'
+        PATH = "C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
