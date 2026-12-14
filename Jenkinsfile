@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_REPO = 'nagasiri06/simple-calculator'
+        DOCKER_REPO = 'nagasiri06/jenkins-practice'
         PATH = "C:\\Users\\user\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
@@ -54,7 +54,9 @@ pipeline {
                     powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
                     if errorlevel 1 exit /b 1
                     docker push %DOCKER_REPO%:%BUILD_NUMBER%
+                    if errorlevel 1 exit /b 1
                     docker push %DOCKER_REPO%:latest
+                    if errorlevel 1 exit /b 1
                     docker logout
                     '''
                 }
