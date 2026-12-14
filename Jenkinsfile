@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_REPO = 'YOUR_DOCKERHUB_USERNAME/simple-calculator'
+        DOCKER_REPO = 'nagasiri06/simple-calculator'
     }
 
     stages {
